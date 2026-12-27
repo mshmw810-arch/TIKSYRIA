@@ -199,29 +199,29 @@ export default function LikeGoalSection() {
       </div>
 
       {/* overlay link + controls — same structure as the overlay card:
-          settings · play · url · copy */}
+          settings · play · url · copy inside one flex row */}
       <div className="rp-toolbar">
-        <button
-          type="button"
-          className="rp-ctl rp-ctl--gear"
-          onClick={() => setSettingsOpen((v) => !v)}
-          aria-label={t.goals.like.settings}
-          title={t.goals.like.settings}
-          aria-expanded={settingsOpen}
-        >
-          <Settings2 size={19} />
-        </button>
-        <button
-          type="button"
-          className={`rp-ctl rp-ctl--play${playing ? " is-on" : ""}`}
-          onClick={() => setPlaying((p) => !p)}
-          aria-label={playing ? t.goals.like.stop : t.goals.like.play}
-          title={playing ? t.goals.like.stop : t.goals.like.play}
-          aria-pressed={playing}
-        >
-          {playing ? <Pause size={20} /> : <Play size={20} />}
-        </button>
         <div className="rp-url-row">
+          <button
+            type="button"
+            className="rp-ctl rp-ctl--gear"
+            onClick={() => setSettingsOpen((v) => !v)}
+            aria-label={t.goals.like.settings}
+            title={t.goals.like.settings}
+            aria-expanded={settingsOpen}
+          >
+            <Settings2 size={19} />
+          </button>
+          <button
+            type="button"
+            className={`rp-ctl rp-ctl--play${playing ? " is-on" : ""}`}
+            onClick={() => setPlaying((p) => !p)}
+            aria-label={playing ? t.goals.like.stop : t.goals.like.play}
+            title={playing ? t.goals.like.stop : t.goals.like.play}
+            aria-pressed={playing}
+          >
+            {playing ? <Pause size={20} /> : <Play size={20} />}
+          </button>
           <input
             className="rp-input rp-url"
             dir="ltr"
