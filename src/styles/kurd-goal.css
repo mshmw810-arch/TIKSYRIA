@@ -21,6 +21,12 @@
   box-sizing: border-box;
 }
 
+/* Tailwind's preflight caps images at 100% width; the themes scale them with
+   `zoom`, so they must keep their own width. */
+.kg img {
+  max-width: none;
+}
+
 /* ------------------------------------------------------------------ */
 /* Heart theme — red glass heart with liquid waves                     */
 /* ------------------------------------------------------------------ */
