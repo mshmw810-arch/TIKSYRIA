@@ -20,20 +20,15 @@ interface Design {
   cfg: Pick<AlertConfig, "animation" | "accentColor" | "textColor" | "sound" | "message">;
 }
 
-const designs: Design[] = [
-  { id: "d1", name: { ar: "التاج الذهبي", en: "Golden Crown" }, cat: "gift", kind: "gift", premium: true, cfg: { animation: "zoom", accentColor: "#f2c94c", textColor: "#fff7d6", sound: "coins", message: "👑 {user} sent {amount}× {gift}" } },
-  { id: "d2", name: { ar: "مطر الماس", en: "Diamond Rain" }, cat: "gift", kind: "gift", premium: true, cfg: { animation: "bounce", accentColor: "#67e8f9", textColor: "#ffffff", sound: "coins", message: "💎 {user} → {gift} ×{amount}" } },
-  { id: "d3", name: { ar: "وردة دمشقية", en: "Damask Rose" }, cat: "gift", kind: "gift", premium: false, cfg: { animation: "fade", accentColor: "#fb7185", textColor: "#fff1f2", sound: "chime", message: "🌹 {user} sent a {gift}" } },
-  { id: "d4", name: { ar: "ترحيب نيون", en: "Neon Welcome" }, cat: "follow", kind: "follow", premium: false, cfg: { animation: "slide", accentColor: "#34d399", textColor: "#ecfdf5", sound: "chime", message: "✨ Welcome {user}!" } },
-  { id: "d5", name: { ar: "بوابة النجوم", en: "Star Gate" }, cat: "follow", kind: "follow", premium: true, cfg: { animation: "zoom", accentColor: "#a78bfa", textColor: "#f5f3ff", sound: "fanfare", message: "🌟 {user} joined the family" } },
-  { id: "d6", name: { ar: "قلوب طائرة", en: "Flying Hearts" }, cat: "like", kind: "like", premium: false, cfg: { animation: "bounce", accentColor: "#f43f5e", textColor: "#fff1f2", sound: "pop", message: "❤ {user} ×{amount}" } },
-  { id: "d7", name: { ar: "نبض الإعجاب", en: "Like Pulse" }, cat: "like", kind: "like", premium: true, cfg: { animation: "zoom", accentColor: "#ec4899", textColor: "#ffffff", sound: "pop", message: "💗 {amount} likes from {user}" } },
-  { id: "d8", name: { ar: "موجة المشاركة", en: "Share Wave" }, cat: "share", kind: "share", premium: false, cfg: { animation: "slide", accentColor: "#38bdf8", textColor: "#f0f9ff", sound: "whoosh", message: "🔁 {user} shared the LIVE" } },
-  { id: "d9", name: { ar: "صاروخ الانتشار", en: "Viral Rocket" }, cat: "share", kind: "share", premium: true, cfg: { animation: "bounce", accentColor: "#f97316", textColor: "#fff7ed", sound: "whoosh", message: "🚀 {user} is spreading the word!" } },
-  { id: "d10", name: { ar: "ألعاب نارية", en: "Fireworks" }, cat: "custom", kind: "special", premium: true, cfg: { animation: "zoom", accentColor: "#facc15", textColor: "#ffffff", sound: "fanfare", message: "🎆 {user} — legendary moment!" } },
-  { id: "d11", name: { ar: "فخامة سوداء", en: "Black Luxe" }, cat: "custom", kind: "special", premium: true, cfg: { animation: "fade", accentColor: "#d4af37", textColor: "#fbe39a", sound: "chime", message: "◆ {user} ◆" } },
-  { id: "d12", name: { ar: "برق", en: "Lightning" }, cat: "custom", kind: "special", premium: false, cfg: { animation: "slide", accentColor: "#60a5fa", textColor: "#eff6ff", sound: "whoosh", message: "⚡ {user} struck!" } },
-];
+/**
+ * Store catalogue — intentionally EMPTY for now.
+ *
+ * Add new alert designs here as objects of type `Design` (same shape as
+ * before); the grid, the preview stage and the install action below pick
+ * them up automatically. While the list is empty the store area stays
+ * blank, with the page title and subtitle unchanged.
+ */
+const designs: Design[] = [];
 
 const anim: Record<AlertConfig["animation"], string> = {
   bounce: "alert-bounce .7s cubic-bezier(.2,1.2,.4,1) both",
@@ -69,6 +64,8 @@ export default function StorePage() {
   return (
     <>
       <PageHeader title={t.store.title} subtitle={t.store.subtitle} icon={<ShoppingBag size={24} />} />
+      {/* Nothing to show yet: the store area stays blank until designs are added. */}
+      {list.length > 0 && (
       <div className="grid gap-6 xl:grid-cols-[1fr_400px]">
         <div>
           <div className="mb-4 flex items-center gap-2 text-[13px] font-extrabold text-gold-300">
@@ -131,6 +128,7 @@ export default function StorePage() {
           </Panel>
         </div>
       </div>
+      )}
     </>
   );
 }
