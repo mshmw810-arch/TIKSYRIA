@@ -37,7 +37,7 @@ export default function SocialPage() {
 
   return (
     <>
-      <PageHeader title={t.social.title} subtitle={t.social.subtitle} icon={<Globe2 size={24} />} />
+      <PageHeader title={t.social.title} subtitle={t.social.subtitle} icon={<Globe2 size={24} />} actions={SECTION_CONTENT_ENABLED ? (<Button variant="gold" icon={<Save size={15} />} onClick={save}>{t.common.save}</Button>) : undefined} />
       {SECTION_CONTENT_ENABLED && (<>
       <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
         {draft.map((s, i) => {

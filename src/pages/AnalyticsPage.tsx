@@ -91,6 +91,7 @@ export default function AnalyticsPage() {
   return (
     <>
       <PageHeader title={t.analytics.title} subtitle={t.analytics.subtitle} icon={<BarChart3 size={24} />}
+        actions={SECTION_CONTENT_ENABLED ? (<><SourceBadge source={source} /><Chips<Range> value={range} onChange={setRange} options={(["1h", "24h", "7d", "30d"] as Range[]).map((r) => ({ id: r, label: t.analytics.range[r] }))} /></>) : undefined}
       />
       {SECTION_CONTENT_ENABLED && (<>
       <p className="mb-5 rounded-xl bg-white/[0.02] px-4 py-2.5 text-xs text-zinc-500 ring-1 ring-white/5">{t.analytics.sessionNote}</p>

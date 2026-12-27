@@ -68,6 +68,11 @@ export default function GoalsPage() {
   return (
     <>
       <PageHeader title={t.goals.title} subtitle={t.goals.subtitle} icon={<Target size={24} />}
+        actions={SECTION_CONTENT_ENABLED ? (<>
+          {connected && <SourceBadge source={source} />}
+          <Button variant="dark" icon={<RotateCcw size={15} />} onClick={resetSession}>{t.goals.resetProgress}</Button>
+          <Button variant="gold" icon={<Save size={15} />} onClick={save}>{t.common.save}</Button>
+        </>) : undefined}
       />
       {SECTION_CONTENT_ENABLED && (<>
       <div className="grid gap-6 md:grid-cols-2">
