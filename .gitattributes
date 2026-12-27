@@ -1,0 +1,5 @@
+# Normalise line endings: the repo is consumed by Vite (LF), Windows editors may use CRLF.
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.ico binary
