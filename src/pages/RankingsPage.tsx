@@ -39,7 +39,7 @@ export default function RankingsPage() {
 
   return (
     <>
-      <PageHeader title={t.rankings.title} subtitle={t.rankings.subtitle} icon={<Trophy size={24} />} actions={status === "connected" ? <SourceBadge source={source} /> : undefined} />
+      <PageHeader title={t.rankings.title} subtitle={t.rankings.subtitle} icon={<Trophy size={24} />} />
       {SECTION_CONTENT_ENABLED && (<>
       <div className="mb-6">
         <Chips<Board> value={board} onChange={setBoard} options={(Object.keys(cfg) as Board[]).map((b) => ({ id: b, label: t.rankings[b], icon: cfg[b].icon }))} />

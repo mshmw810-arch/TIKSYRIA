@@ -51,12 +51,6 @@ export default function AlertsPage() {
         title={t.alerts.title}
         subtitle={t.alerts.subtitle}
         icon={<BellRing size={24} />}
-        actions={
-          <>
-            <Button variant="dark" icon={<RotateCcw size={15} />} onClick={() => setDraft((d) => ({ ...d, [kind]: defaultAlerts[kind] }))}>{t.common.reset}</Button>
-            <Button variant="gold" icon={<Save size={15} />} onClick={save} disabled={!dirty}>{t.common.save}</Button>
-          </>
-        }
       />
       {SECTION_CONTENT_ENABLED && (<>
 

@@ -36,7 +36,7 @@ export default function CommentsPage() {
 
   return (
     <>
-      <PageHeader title={t.comments.title} subtitle={t.comments.subtitle} icon={<MessagesSquare size={24} />} actions={status === "connected" ? <SourceBadge source={source} /> : undefined} />
+      <PageHeader title={t.comments.title} subtitle={t.comments.subtitle} icon={<MessagesSquare size={24} />} />
       {SECTION_CONTENT_ENABLED && (<>
       <div className="grid gap-6 xl:grid-cols-[1fr_340px]">
         <Panel

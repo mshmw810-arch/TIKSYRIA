@@ -47,13 +47,6 @@ export default function EventsPage() {
         title={t.events.title}
         subtitle={t.events.subtitle}
         icon={<Activity size={24} />}
-        actions={
-          <>
-            {status === "connected" && <SourceBadge source={source} />}
-            <Button variant="dark" icon={eventsPaused ? <Play size={15} /> : <Pause size={15} />} onClick={() => setEventsPaused(!eventsPaused)}>{eventsPaused ? t.events.resume : t.events.pause}</Button>
-            <Button variant="danger" icon={<Trash2 size={15} />} onClick={clearEvents} disabled={!events.length}>{t.common.clear}</Button>
-          </>
-        }
       />
       {SECTION_CONTENT_ENABLED && (<>
       <div className="mb-5 grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-7">
