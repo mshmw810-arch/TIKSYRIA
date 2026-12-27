@@ -82,6 +82,9 @@ export interface GoalConfig {
   enabled: boolean;
 }
 
+/** Designs of the RED PHANTOM likes-goal widget. */
+export type LikeGoalDesign = "heart" | "pulse" | "ember";
+
 export interface Challenge {
   id: string;
   period: "daily" | "weekly";
@@ -130,6 +133,8 @@ export interface PersistedSettings {
   lastUsername: string;
   alerts: Record<AlertKind, AlertConfig>;
   goals: GoalConfig[];
+  /** Chosen RED PHANTOM design for the likes goal (also used by the OBS overlay). */
+  likeGoalDesign: LikeGoalDesign;
   challenges: Challenge[];
   social: SocialLink[];
   links: LinkItem[];

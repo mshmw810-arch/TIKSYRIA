@@ -33,6 +33,7 @@ export const defaultSettings: PersistedSettings = {
     { id: "gifts", target: 50, action: "Giveaway 🎁", enabled: true },
     { id: "shares", target: 30, action: "Shout-out to sharers", enabled: true },
   ],
+  likeGoalDesign: "heart",
   challenges: [
     { id: "c1", period: "daily", kind: "likes", title: "5K likes today", target: 5000, progress: 0, reward: "🏅 Bronze badge" },
     { id: "c2", period: "daily", kind: "gift", title: "Receive 20 gifts", target: 20, progress: 0, reward: "🎤 Song request" },
