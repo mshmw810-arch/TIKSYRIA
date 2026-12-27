@@ -4,6 +4,7 @@ import { AlertCard } from "@/components/AlertStage";
 import { EventRow } from "@/components/EventRow";
 import { ProgressBar } from "@/components/ui/Form";
 import { Avatar } from "@/components/ui/Avatar";
+import { RedPhantomGoal } from "@/components/goals/RedPhantomGoal";
 import { playSound } from "@/services/sound";
 import { fmtFull } from "@/utils/format";
 import type { OverlayWidget } from "@/utils/overlay";
@@ -48,17 +49,30 @@ function AlertsWidget() {
 
 function GoalsWidget() {
   const { settings, stats, t, lang } = useApp();
+  const design = settings.likeGoalDesign ?? "heart";
   return (
     <div className="space-y-3 p-6">
-      {settings.goals.filter((g) => g.enabled).map((g) => (
-        <div key={g.id} className="glass-gold rounded-2xl p-4">
-          <div className="mb-2 flex justify-between text-sm font-bold text-zinc-100">
-            <span>{t.goals[g.id]}</span>
-            <span dir="ltr">{fmtFull(g.id === "followers" ? stats.newFollowers : stats[g.id], lang)} / {fmtFull(g.target, lang)}</span>
+      {settings.goals.filter((g) => g.enabled).map((g) =>
+        g.id === "likes" ? (
+          <RedPhantomGoal
+            key={g.id}
+            value={stats.likes}
+            target={g.target}
+            design={design}
+            label={t.goals.likes}
+            lang={lang}
+            action={g.action}
+          />
+        ) : (
+          <div key={g.id} className="glass-gold rounded-2xl p-4">
+            <div className="mb-2 flex justify-between text-sm font-bold text-zinc-100">
+              <span>{t.goals[g.id]}</span>
+              <span dir="ltr">{fmtFull(g.id === "followers" ? stats.newFollowers : stats[g.id], lang)} / {fmtFull(g.target, lang)}</span>
+            </div>
+            <ProgressBar value={g.id === "followers" ? stats.newFollowers : stats[g.id]} max={g.target} className="h-4" />
           </div>
-          <ProgressBar value={g.id === "followers" ? stats.newFollowers : stats[g.id]} max={g.target} className="h-4" />
-        </div>
-      ))}
+        ),
+      )}
     </div>
   );
 }
