@@ -198,43 +198,50 @@ export default function LikeGoalSection() {
         </span>
       </div>
 
-      {/* overlay link + controls */}
+      {/* overlay link + controls — same structure as the overlay card:
+          settings · play · url · copy */}
       <div className="rp-toolbar">
-        <label className="rp-field">
-          <span>{t.goals.like.overlayLink}</span>
+        <button
+          type="button"
+          className="rp-ctl rp-ctl--gear"
+          onClick={() => setSettingsOpen((v) => !v)}
+          aria-label={t.goals.like.settings}
+          title={t.goals.like.settings}
+          aria-expanded={settingsOpen}
+        >
+          <Settings2 size={19} />
+        </button>
+        <button
+          type="button"
+          className={`rp-ctl rp-ctl--play${playing ? " is-on" : ""}`}
+          onClick={() => setPlaying((p) => !p)}
+          aria-label={playing ? t.goals.like.stop : t.goals.like.play}
+          title={playing ? t.goals.like.stop : t.goals.like.play}
+          aria-pressed={playing}
+        >
+          {playing ? <Pause size={20} /> : <Play size={20} />}
+        </button>
+        <div className="rp-url-row">
           <input
-            className="rp-input"
+            className="rp-input rp-url"
             dir="ltr"
             readOnly
             value={overlayUrl ?? ""}
             placeholder={t.goals.like.notConfigured}
+            aria-label={t.goals.like.overlayLink}
+            title={t.goals.like.overlayLink}
             onFocus={(e) => e.currentTarget.select()}
           />
-        </label>
-        <div className="rp-actions">
-          <button type="button" className="rp-ctl rp-ctl--glass" onClick={() => void copy()} disabled={!overlayUrl} aria-label={t.common.copy}>
+          <button
+            type="button"
+            className="rp-ctl rp-ctl--glass"
+            onClick={() => void copy()}
+            disabled={!overlayUrl}
+            aria-label={t.common.copy}
+            title={t.common.copy}
+          >
             {copied ? <Check size={16} /> : <Copy size={16} />}
             <span>{t.common.copy}</span>
-          </button>
-          <button
-            type="button"
-            className={`rp-ctl rp-ctl--play${playing ? " is-on" : ""}`}
-            onClick={() => setPlaying((p) => !p)}
-            aria-label={playing ? t.goals.like.stop : t.goals.like.play}
-            title={playing ? t.goals.like.stop : t.goals.like.play}
-            aria-pressed={playing}
-          >
-            {playing ? <Pause size={20} /> : <Play size={20} />}
-          </button>
-          <button
-            type="button"
-            className="rp-ctl rp-ctl--gear"
-            onClick={() => setSettingsOpen((v) => !v)}
-            aria-label={t.goals.like.settings}
-            title={t.goals.like.settings}
-            aria-expanded={settingsOpen}
-          >
-            <Settings2 size={19} />
           </button>
         </div>
       </div>
@@ -256,27 +263,27 @@ export default function LikeGoalSection() {
         <button type="button" className="rp-zoom" onClick={() => setZoom(true)} aria-label={t.goals.like.zoom} title={t.goals.like.zoom}>
           <Maximize2 size={16} />
         </button>
+      </div>
 
-        <div className="rp-screen-foot">
-          <div>
-            <span className="rp-design-name">{t.goals.like.designs[design]}</span>
-            <span className="rp-design-count" dir="ltr">
-              {designIdx + 1} / {DESIGNS.length}
-            </span>
-          </div>
-          <div className="rp-dots" role="tablist" aria-label={t.goals.like.designsLabel}>
-            {DESIGNS.map((d, i) => (
-              <button
-                key={d}
-                type="button"
-                role="tab"
-                aria-selected={i === designIdx}
-                aria-current={i === designIdx}
-                aria-label={t.goals.like.designs[d]}
-                onClick={() => setDesign(i)}
-              />
-            ))}
-          </div>
+      <div className="rp-screen-foot">
+        <div>
+          <span className="rp-design-name">{t.goals.like.designs[design]}</span>
+          <span className="rp-design-count" dir="ltr">
+            {designIdx + 1} / {DESIGNS.length}
+          </span>
+        </div>
+        <div className="rp-dots" role="tablist" aria-label={t.goals.like.designsLabel}>
+          {DESIGNS.map((d, i) => (
+            <button
+              key={d}
+              type="button"
+              role="tab"
+              aria-selected={i === designIdx}
+              aria-current={i === designIdx}
+              aria-label={t.goals.like.designs[d]}
+              onClick={() => setDesign(i)}
+            />
+          ))}
         </div>
       </div>
 

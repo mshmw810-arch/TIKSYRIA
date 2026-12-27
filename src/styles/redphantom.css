@@ -445,9 +445,22 @@
 .rp-toolbar {
   display: flex;
   flex-wrap: wrap;
-  align-items: flex-end;
-  gap: 14px;
-  margin-bottom: 16px;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+/* url + copy share one row next to the round buttons */
+.rp-url-row {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.rp-url {
+  flex: 1;
+  min-width: 0;
 }
 .rp-field {
   display: flex;
