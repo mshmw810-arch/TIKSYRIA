@@ -4,6 +4,14 @@
 
 > TIKSYRIA is an independent project and is **not affiliated with TikTok or ByteDance**. The dashboard layout takes inspiration from common streaming-tool dashboards, but its design, code, and logo are all original.
 
+## 🌐 Repository & automatic publishing
+
+- **GitHub:** https://github.com/mshmw810-arch/TIKSYRIA
+- Every change in this folder is committed and pushed to GitHub **automatically** by the
+  `TIKSYRIA auto-sync` scheduled task (runs every 2 minutes, see `scripts/auto-sync.ps1`).
+- Need it now? `npm run sync`.
+- Secrets stay local: `.env` (Supabase keys), `node_modules`, `dist` and `.tmp` are ignored by `.gitignore`.
+
 ---
 
 ## ✨ Features
