@@ -10,6 +10,10 @@ import { fmtFull } from "@/utils/format";
 import type { Challenge } from "@/types";
 import { cn } from "@/utils/cn";
 
+/** Content of this section is hidden for now (empty section). Set to true to bring it back. */
+const SECTION_CONTENT_ENABLED = false;
+
+
 const kindIcon: Record<Challenge["kind"], typeof Gift> = { gift: Gift, likes: Heart, community: Users, follow: UserPlus, share: Share2 };
 
 export default function ChallengesPage() {
@@ -40,6 +44,7 @@ export default function ChallengesPage() {
   return (
     <>
       <PageHeader title={t.challenges.title} subtitle={t.challenges.subtitle} icon={<Swords size={24} />} />
+      {SECTION_CONTENT_ENABLED && (<>
       <div className="grid gap-6 xl:grid-cols-[1fr_360px]">
         <div>
           <div className="mb-4">
@@ -123,6 +128,6 @@ export default function ChallengesPage() {
           </Panel>
         </div>
       </div>
-    </>
+    </>)}</>
   );
 }

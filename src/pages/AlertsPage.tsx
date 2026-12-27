@@ -13,6 +13,10 @@ import { buildOverlayUrl } from "@/utils/overlay";
 import type { AlertConfig, AlertKind } from "@/types";
 import { cn } from "@/utils/cn";
 
+/** Content of this section is hidden for now (empty section). Set to true to bring it back. */
+const SECTION_CONTENT_ENABLED = false;
+
+
 const kinds: AlertKind[] = ["follow", "gift", "like", "share", "special"];
 
 export default function AlertsPage() {
@@ -54,6 +58,7 @@ export default function AlertsPage() {
           </>
         }
       />
+      {SECTION_CONTENT_ENABLED && (<>
 
       <div className="mb-5 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
         {kinds.map((k) => {
@@ -127,6 +132,6 @@ export default function AlertsPage() {
           </Panel>
         </div>
       </div>
-    </>
+    </>)}</>
   );
 }

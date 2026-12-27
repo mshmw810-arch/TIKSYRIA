@@ -9,6 +9,10 @@ import { SourceBadge } from "@/components/ui/SourceBadge";
 import { fmtFull } from "@/utils/format";
 import { cn } from "@/utils/cn";
 
+/** Content of this section is hidden for now (empty section). Set to true to bring it back. */
+const SECTION_CONTENT_ENABLED = false;
+
+
 type Board = "gifters" | "supporters" | "likers" | "sharers" | "commenters";
 
 export default function RankingsPage() {
@@ -36,6 +40,7 @@ export default function RankingsPage() {
   return (
     <>
       <PageHeader title={t.rankings.title} subtitle={t.rankings.subtitle} icon={<Trophy size={24} />} actions={status === "connected" ? <SourceBadge source={source} /> : undefined} />
+      {SECTION_CONTENT_ENABLED && (<>
       <div className="mb-6">
         <Chips<Board> value={board} onChange={setBoard} options={(Object.keys(cfg) as Board[]).map((b) => ({ id: b, label: t.rankings[b], icon: cfg[b].icon }))} />
       </div>
@@ -74,6 +79,6 @@ export default function RankingsPage() {
           </Panel>
         </>
       )}
-    </>
+    </>)}</>
   );
 }

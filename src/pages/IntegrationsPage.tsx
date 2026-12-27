@@ -11,6 +11,10 @@ import { isValidUrl } from "@/utils/format";
 import { buildOverlayUrl, type OverlayWidget } from "@/utils/overlay";
 import type { IntegrationSettings } from "@/types";
 
+/** Content of this section is hidden for now (empty section). Set to true to bring it back. */
+const SECTION_CONTENT_ENABLED = false;
+
+
 export default function IntegrationsPage() {
   const { t, settings, updateSettings, notify, username } = useApp();
   const [draft, setDraft] = useState<IntegrationSettings>(settings.integrations);
@@ -53,6 +57,7 @@ export default function IntegrationsPage() {
   return (
     <>
       <PageHeader title={t.integrations.title} subtitle={t.integrations.subtitle} icon={<Plug size={24} />} />
+      {SECTION_CONTENT_ENABLED && (<>
 
       <Panel title={t.integrations.config} icon={<Settings2 size={16} />} gold className="mb-6"
         actions={
@@ -109,6 +114,6 @@ export default function IntegrationsPage() {
           </Panel>
         ))}
       </div>
-    </>
+    </>)}</>
   );
 }

@@ -9,6 +9,10 @@ import { SourceBadge } from "@/components/ui/SourceBadge";
 import { StatCard } from "@/components/StatCard";
 import type { DataSource } from "@/types";
 
+/** Content of this section is hidden for now (empty section). Set to true to bring it back. */
+const SECTION_CONTENT_ENABLED = false;
+
+
 type Range = "1h" | "24h" | "7d" | "30d";
 
 interface Point { label: string; viewers: number; followers: number; likes: number; gifts: number; comments: number; shares: number }
@@ -89,6 +93,7 @@ export default function AnalyticsPage() {
       <PageHeader title={t.analytics.title} subtitle={t.analytics.subtitle} icon={<BarChart3 size={24} />}
         actions={<><SourceBadge source={source} /><Chips<Range> value={range} onChange={setRange} options={(["1h", "24h", "7d", "30d"] as Range[]).map((r) => ({ id: r, label: t.analytics.range[r] }))} /></>}
       />
+      {SECTION_CONTENT_ENABLED && (<>
       <p className="mb-5 rounded-xl bg-white/[0.02] px-4 py-2.5 text-xs text-zinc-500 ring-1 ring-white/5">{t.analytics.sessionNote}</p>
       <div className="mb-6 grid grid-cols-2 gap-3 lg:grid-cols-4">
         <StatCard label={t.analytics.avgViewers} value={avg} icon={<Eye size={20} />} tint="#f43f5e" />
@@ -183,6 +188,6 @@ export default function AnalyticsPage() {
           </div>
         </Panel>
       </div>
-    </>
+    </>)}</>
   );
 }

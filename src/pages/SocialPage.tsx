@@ -8,6 +8,10 @@ import { socialMeta } from "@/components/BrandIcons";
 import { isValidUrl } from "@/utils/format";
 import type { SocialLink } from "@/types";
 
+/** Content of this section is hidden for now (empty section). Set to true to bring it back. */
+const SECTION_CONTENT_ENABLED = false;
+
+
 export default function SocialPage() {
   const { t, settings, updateSettings, notify } = useApp();
   const [draft, setDraft] = useState<SocialLink[]>(settings.social);
@@ -34,6 +38,7 @@ export default function SocialPage() {
   return (
     <>
       <PageHeader title={t.social.title} subtitle={t.social.subtitle} icon={<Globe2 size={24} />} actions={<Button variant="gold" icon={<Save size={15} />} onClick={save}>{t.common.save}</Button>} />
+      {SECTION_CONTENT_ENABLED && (<>
       <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
         {draft.map((s, i) => {
           const m = socialMeta[s.id];
@@ -59,6 +64,6 @@ export default function SocialPage() {
           );
         })}
       </div>
-    </>
+    </>)}</>
   );
 }

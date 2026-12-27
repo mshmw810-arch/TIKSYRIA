@@ -12,6 +12,10 @@ import { buildOverlayUrl } from "@/utils/overlay";
 import { fmtFull } from "@/utils/format";
 import type { GoalConfig } from "@/types";
 
+/** Content of this section is hidden for now (empty section). Set to true to bring it back. */
+const SECTION_CONTENT_ENABLED = false;
+
+
 const meta: Record<GoalConfig["id"], { icon: typeof Heart; color: "gold" | "emerald" | "rose" | "sky"; hex: string }> = {
   likes: { icon: Heart, color: "rose", hex: "#fb7185" },
   followers: { icon: Users, color: "emerald", hex: "#34d399" },
@@ -70,6 +74,7 @@ export default function GoalsPage() {
           <Button variant="gold" icon={<Save size={15} />} onClick={save}>{t.common.save}</Button>
         </>}
       />
+      {SECTION_CONTENT_ENABLED && (<>
       <div className="grid gap-6 md:grid-cols-2">
         {draft.map((g, i) => {
           const m = meta[g.id];
@@ -107,6 +112,6 @@ export default function GoalsPage() {
       <Panel className="mt-6">
         <CopyField label={t.integrations.goalsWidget} value={buildOverlayUrl(settings, "goals", username || settings.lastUsername)} disabledText={t.integrations.configureFirst} />
       </Panel>
-    </>
+    </>)}</>
   );
 }

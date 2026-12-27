@@ -12,6 +12,10 @@ import { isValidUrl } from "@/utils/format";
 import { buildPublicLinkUrl } from "@/utils/overlay";
 import type { LinkItem } from "@/types";
 
+/** Content of this section is hidden for now (empty section). Set to true to bring it back. */
+const SECTION_CONTENT_ENABLED = false;
+
+
 const emptyForm = { title: "", url: "", description: "" };
 
 export default function LinksPage() {
@@ -65,6 +69,7 @@ export default function LinksPage() {
   return (
     <>
       <PageHeader title={t.links.title} subtitle={t.links.subtitle} icon={<Link2 size={24} />} />
+      {SECTION_CONTENT_ENABLED && (<>
       <div className="grid gap-6 xl:grid-cols-[1fr_380px]">
         <div className="space-y-6">
           <Panel title={t.links.profile} icon={<UserRound size={16} />}>
@@ -124,6 +129,6 @@ export default function LinksPage() {
           </Panel>
         </div>
       </div>
-    </>
+    </>)}</>
   );
 }

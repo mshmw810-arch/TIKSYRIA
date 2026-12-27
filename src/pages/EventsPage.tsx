@@ -10,6 +10,10 @@ import { EventRow, eventMeta } from "@/components/EventRow";
 import type { EventType, LiveEvent } from "@/types";
 import { cn } from "@/utils/cn";
 
+/** Content of this section is hidden for now (empty section). Set to true to bring it back. */
+const SECTION_CONTENT_ENABLED = false;
+
+
 const types: EventType[] = ["follow", "gift", "like", "share", "comment", "join", "stream"];
 
 export default function EventsPage() {
@@ -51,6 +55,7 @@ export default function EventsPage() {
           </>
         }
       />
+      {SECTION_CONTENT_ENABLED && (<>
       <div className="mb-5 grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-7">
         {types.map((ty) => {
           const m = eventMeta[ty];
@@ -87,6 +92,6 @@ export default function EventsPage() {
           </div>
         )}
       </Panel>
-    </>
+    </>)}</>
   );
 }

@@ -12,6 +12,10 @@ import { buildOverlayUrl } from "@/utils/overlay";
 import { fmtTime } from "@/utils/format";
 import { cn } from "@/utils/cn";
 
+/** Content of this section is hidden for now (empty section). Set to true to bring it back. */
+const SECTION_CONTENT_ENABLED = false;
+
+
 export default function CommentsPage() {
   const { t, lang, comments, updateComment, settings, username, source, status } = useApp();
   const [q, setQ] = useState("");
@@ -33,6 +37,7 @@ export default function CommentsPage() {
   return (
     <>
       <PageHeader title={t.comments.title} subtitle={t.comments.subtitle} icon={<MessagesSquare size={24} />} actions={status === "connected" ? <SourceBadge source={source} /> : undefined} />
+      {SECTION_CONTENT_ENABLED && (<>
       <div className="grid gap-6 xl:grid-cols-[1fr_340px]">
         <Panel
           title={`${t.comments.total}: ${comments.length}`}
@@ -87,6 +92,6 @@ export default function CommentsPage() {
           </Panel>
         </div>
       </div>
-    </>
+    </>)}</>
   );
 }
