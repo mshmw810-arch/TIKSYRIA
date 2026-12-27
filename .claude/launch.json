@@ -1,0 +1,9 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "tikoverlay-external",
+      "url": "https://tikoverlay.live/widgets/top-likes/index.html?uid=98e48f69-2ffa-4e32-956d-22d959fccfa1"
+    }
+  ]
+}
