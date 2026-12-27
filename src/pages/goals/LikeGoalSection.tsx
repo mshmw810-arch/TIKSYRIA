@@ -90,7 +90,14 @@ export default function LikeGoalSection() {
     const DURATION = 2600;
     const HOLD = 900;
     const start = performance.now();
+    let last = 0;
     const tick = (now: number) => {
+      // ~30 fps is plenty for the preview and keeps the main thread free.
+      if (now - last < 33) {
+        raf = requestAnimationFrame(tick);
+        return;
+      }
+      last = now;
       const elapsed = (now - start) % (DURATION + HOLD);
       const p = Math.min(1, elapsed / DURATION);
       const eased = 1 - Math.pow(1 - p, 3);
