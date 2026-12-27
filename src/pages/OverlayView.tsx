@@ -4,7 +4,7 @@ import { AlertCard } from "@/components/AlertStage";
 import { EventRow } from "@/components/EventRow";
 import { ProgressBar } from "@/components/ui/Form";
 import { Avatar } from "@/components/ui/Avatar";
-import { RedPhantomGoal } from "@/components/goals/RedPhantomGoal";
+import { LikeGoalWidget } from "@/components/goals/LikeGoalWidget";
 import { playSound } from "@/services/sound";
 import { fmtFull } from "@/utils/format";
 import type { OverlayWidget } from "@/utils/overlay";
@@ -54,7 +54,7 @@ function GoalsWidget() {
     <div className="space-y-3 p-6">
       {settings.goals.filter((g) => g.enabled).map((g) =>
         g.id === "likes" ? (
-          <RedPhantomGoal
+          <LikeGoalWidget
             key={g.id}
             value={stats.likes}
             target={g.target}

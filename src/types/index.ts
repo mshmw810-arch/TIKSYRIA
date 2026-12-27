@@ -82,8 +82,11 @@ export interface GoalConfig {
   enabled: boolean;
 }
 
-/** Designs of the RED PHANTOM likes-goal widget. */
-export type LikeGoalDesign = "heart" | "pulse" | "ember";
+/**
+ * Designs of the likes-goal widget:
+ * RED PHANTOM (heart / pulse / ember) + the Kurd.Live themes (kheart / star / sun).
+ */
+export type LikeGoalDesign = "heart" | "pulse" | "ember" | "kheart" | "star" | "sun";
 
 export interface Challenge {
   id: string;

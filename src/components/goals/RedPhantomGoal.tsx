@@ -1,6 +1,9 @@
 import { useId } from "react";
 import { fmtFull } from "@/utils/format";
-import type { Lang, LikeGoalDesign } from "@/types";
+import type { Lang } from "@/types";
+
+/** RED PHANTOM designs. */
+export type RedPhantomDesign = "heart" | "pulse" | "ember";
 
 /** Heart silhouette on a 24×24 grid (outer contour of the glass heart). */
 const HEART_PATH =
@@ -31,7 +34,7 @@ export interface RedPhantomGoalProps {
   value: number;
   /** Goal target (always > 0). */
   target: number;
-  design: LikeGoalDesign;
+  design: RedPhantomDesign;
   /** Localised goal title, e.g. "هدف الإعجابات". */
   label: string;
   lang: Lang;

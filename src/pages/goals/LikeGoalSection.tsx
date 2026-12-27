@@ -13,13 +13,13 @@ import {
   X,
 } from "lucide-react";
 import { useApp } from "@/context/AppContext";
-import { RedPhantomGoal } from "@/components/goals/RedPhantomGoal";
+import { LikeGoalWidget } from "@/components/goals/LikeGoalWidget";
 import { buildOverlayUrl } from "@/utils/overlay";
 import { copyText } from "@/utils/format";
 import type { GoalConfig, LikeGoalDesign } from "@/types";
 
-/** RED PHANTOM designs, navigated with the prev / next arrows. */
-const DESIGNS: LikeGoalDesign[] = ["heart", "pulse", "ember"];
+/** RED PHANTOM designs + Kurd.Live themes, navigated with the prev / next arrows. */
+const DESIGNS: LikeGoalDesign[] = ["heart", "pulse", "ember", "kheart", "star", "sun"];
 
 const FALLBACK: GoalConfig = { id: "likes", target: 1, action: "", enabled: true };
 
@@ -165,7 +165,7 @@ export default function LikeGoalSection() {
   };
 
   const widget = (
-    <RedPhantomGoal
+    <LikeGoalWidget
       value={progress}
       target={likes.target}
       design={design}
