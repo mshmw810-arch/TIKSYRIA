@@ -39,7 +39,7 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  transform: translate(-50%, -50%) scale(0.92);
+  transform: translate(-50%, -50%) scale(0.88);
   transform-origin: center center;
 }
 
@@ -159,12 +159,11 @@
 .kg--star .kg-stage,
 .kg--sun .kg-stage {
   position: absolute;
-  left: 50%;
-  top: 50%;
+  left: 0;
+  top: 0;
   width: 500px;
   height: 560px;
-  transform: translate(-50%, -50%) scale(0.607);
-  transform-origin: center center;
+  transform-origin: 0 0;
 }
 
 .kg--star .kg-shape-wrap,

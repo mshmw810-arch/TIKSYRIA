@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef } from "react";
+import { useEffect, useId, useLayoutEffect, useRef } from "react";
 import { fmtFull } from "@/utils/format";
 import type { Lang } from "@/types";
 import heartMask from "@/assets/goals/heart_mask.png";
@@ -160,6 +160,47 @@ function KurdShape({ variant, value, target, label, lang, demo }: Omit<Props, "d
   const uid = useId().replace(/[^a-zA-Z0-9]/g, "");
   const { safeTarget, shown, pct } = useValues(value, target, demo);
   const particles = variant === "star" ? 5 : 10;
+  const stageRef = useRef<HTMLDivElement>(null);
+
+  // The Kurd stage is 500×560 and its text overflows to the right. Scale and
+  // centre the real painted content so it fits the 560×340 canvas exactly.
+  useLayoutEffect(() => {
+    const stage = stageRef.current;
+    if (!stage) return;
+    let alive = true;
+    const measure = () => {
+      if (!alive) return;
+      stage.style.transform = "none";
+      const sr = stage.getBoundingClientRect();
+      const parts = stage.querySelectorAll<HTMLElement>(".kg-front, .kg-back, .kg-textcontainer");
+      let x1 = Infinity;
+      let y1 = Infinity;
+      let x2 = -Infinity;
+      let y2 = -Infinity;
+      parts.forEach((el) => {
+        const r = el.getBoundingClientRect();
+        if (r.width < 1 || r.height < 1) return;
+        x1 = Math.min(x1, r.left - sr.left);
+        y1 = Math.min(y1, r.top - sr.top);
+        x2 = Math.max(x2, r.right - sr.left);
+        y2 = Math.max(y2, r.bottom - sr.top);
+      });
+      if (!Number.isFinite(x1)) return;
+      const w = Math.max(1, x2 - x1);
+      const h = Math.max(1, y2 - y1);
+      const k = Math.min((560 - 24) / w, (340 - 24) / h, 1);
+      const tx = 280 - k * (x1 + w / 2);
+      const ty = 170 - k * (y1 + h / 2);
+      stage.style.transform = `translate(${tx}px, ${ty}px) scale(${k})`;
+    };
+    measure();
+    const timers = [window.setTimeout(measure, 350), window.setTimeout(measure, 900)];
+    void document.fonts?.ready.then(measure).catch(() => undefined);
+    return () => {
+      alive = false;
+      timers.forEach((t) => window.clearTimeout(t));
+    };
+  }, []);
 
   return (
     <div
@@ -167,7 +208,7 @@ function KurdShape({ variant, value, target, label, lang, demo }: Omit<Props, "d
       role="img"
       aria-label={`${label}: ${fmtFull(shown, lang)} / ${fmtFull(safeTarget, lang)} (${Math.floor(pct)}%)`}
     >
-      <div className="kg-stage">
+      <div className="kg-stage" ref={stageRef}>
         <div className="kg-shape-wrap">
           <div className="kg-container">
             <img className="kg-front" src={variant === "star" ? starFront : sunFront} alt="" draggable={false} />
