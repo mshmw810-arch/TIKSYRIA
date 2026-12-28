@@ -135,8 +135,6 @@ export interface PersistedSettings {
   links: LinkItem[];
   linkProfile: LinkPageProfile;
   integrations: IntegrationSettings;
-  /** Browser-source URL of the Bar Live widget shown on the integrations page. */
-  barLiveUrl?: string;
   favorites: string[];
 }
 

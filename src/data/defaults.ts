@@ -56,6 +56,5 @@ export const defaultSettings: PersistedSettings = {
     presenceUrl: env.VITE_TIKSYRIA_PRESENCE_URL ?? "",
     discoveryUrl: env.VITE_TIKSYRIA_DISCOVERY_URL ?? "",
   },
-  barLiveUrl: "https://tikoverlay.live/widgets/bar-live/index.html?v=5.1&uid=98e48f69-2ffa-4e32-956d-22d959fccfa1",
   favorites: [],
 };

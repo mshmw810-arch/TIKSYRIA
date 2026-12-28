@@ -349,9 +349,6 @@ const en = {
     testOk: "Backend reachable",
     testFail: "Could not reach the backend",
   },
-  barLive: {
-    title: "Bar Live",
-  },
   events: {
     title: "Recent Events",
     subtitle: "Real-time feed of everything happening on your LIVE",
@@ -832,9 +829,6 @@ const ar: Dict = {
     test: "اختبار الاتصال",
     testOk: "الخادم متاح",
     testFail: "تعذر الوصول إلى الخادم",
-  },
-  barLive: {
-    title: "Bar Live",
   },
   events: {
     title: "آخر الأحداث",
