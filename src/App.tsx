@@ -122,7 +122,7 @@ function Shell() {
   // Public surfaces: OBS overlays and the link-in-bio page never require a session.
   const params = new URLSearchParams(window.location.search);
   const overlay = params.get("overlay") as OverlayWidget | null;
-  if (overlay && ["alerts", "goals", "chat", "events"].includes(overlay)) return <OverlayView widget={overlay} />;
+  if (overlay && ["alerts", "goals", "chat", "events", "countries"].includes(overlay)) return <OverlayView widget={overlay} />;
   if (params.get("links")) return <PublicLinks />;
 
   if (path === "/legal/terms") return <LegalPage kind="terms" />;
