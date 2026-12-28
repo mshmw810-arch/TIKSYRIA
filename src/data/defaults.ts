@@ -1,4 +1,5 @@
 import type { AlertConfig, AlertKind, PersistedSettings } from "@/types";
+import { defaultCountryBoard } from "./countryBoard";
 
 const baseAlert = (over: Partial<AlertConfig>): AlertConfig => ({
   enabled: true,
@@ -56,5 +57,7 @@ export const defaultSettings: PersistedSettings = {
     presenceUrl: env.VITE_TIKSYRIA_PRESENCE_URL ?? "",
     discoveryUrl: env.VITE_TIKSYRIA_DISCOVERY_URL ?? "",
   },
+  countryBoard: defaultCountryBoard,
+  countryBoardReversed: false,
   favorites: [],
 };

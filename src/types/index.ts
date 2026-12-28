@@ -82,6 +82,12 @@ export interface GoalConfig {
   enabled: boolean;
 }
 
+export interface CountryEntry {
+  flag: string;
+  nameAr: string;
+  nameEn: string;
+}
+
 export interface Challenge {
   id: string;
   period: "daily" | "weekly";
@@ -135,6 +141,10 @@ export interface PersistedSettings {
   links: LinkItem[];
   linkProfile: LinkPageProfile;
   integrations: IntegrationSettings;
+  /** 10-country leaderboard shown in the rankings overlay and dashboard preview. */
+  countryBoard?: CountryEntry[];
+  /** Display ranks 10 → 1 instead of 1 → 10. */
+  countryBoardReversed?: boolean;
   favorites: string[];
 }
 
