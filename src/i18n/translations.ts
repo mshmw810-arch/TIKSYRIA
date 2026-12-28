@@ -351,7 +351,6 @@ const en = {
   },
   barLive: {
     title: "Bar Live",
-    settings: "Bar Live settings",
   },
   events: {
     title: "Recent Events",
@@ -836,7 +835,6 @@ const ar: Dict = {
   },
   barLive: {
     title: "Bar Live",
-    settings: "إعدادات Bar Live",
   },
   events: {
     title: "آخر الأحداث",
