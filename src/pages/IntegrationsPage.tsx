@@ -6,6 +6,7 @@ import { Panel } from "@/components/ui/Panel";
 import { Button } from "@/components/ui/Button";
 import { Field, Input } from "@/components/ui/Form";
 import { CopyField } from "@/components/CopyField";
+import { BarLiveCard } from "@/components/BarLiveCard";
 import { testBackend } from "@/services/liveConnector";
 import { isValidUrl } from "@/utils/format";
 import { buildOverlayUrl, type OverlayWidget } from "@/utils/overlay";
@@ -57,6 +58,7 @@ export default function IntegrationsPage() {
   return (
     <>
       <PageHeader title={t.integrations.title} subtitle={t.integrations.subtitle} icon={<Plug size={24} />} />
+      <BarLiveCard />
       {SECTION_CONTENT_ENABLED && (<>
 
       <Panel title={t.integrations.config} icon={<Settings2 size={16} />} gold className="mb-6"

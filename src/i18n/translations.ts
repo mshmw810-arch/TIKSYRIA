@@ -349,6 +349,13 @@ const en = {
     testOk: "Backend reachable",
     testFail: "Could not reach the backend",
   },
+  barLive: {
+    title: "Bar Live",
+    settings: "Bar Live settings",
+    url: "Widget URL",
+    mock: "Demo data (?mock=1)",
+    reload: "Reload preview",
+  },
   events: {
     title: "Recent Events",
     subtitle: "Real-time feed of everything happening on your LIVE",
@@ -829,6 +836,13 @@ const ar: Dict = {
     test: "اختبار الاتصال",
     testOk: "الخادم متاح",
     testFail: "تعذر الوصول إلى الخادم",
+  },
+  barLive: {
+    title: "Bar Live",
+    settings: "إعدادات Bar Live",
+    url: "رابط الويدجت",
+    mock: "بيانات تجريبية (?mock=1)",
+    reload: "إعادة تحميل المعاينة",
   },
   events: {
     title: "آخر الأحداث",
