@@ -352,9 +352,6 @@ const en = {
   barLive: {
     title: "Bar Live",
     settings: "Bar Live settings",
-    url: "Widget URL",
-    mock: "Demo data (?mock=1)",
-    reload: "Reload preview",
   },
   events: {
     title: "Recent Events",
@@ -840,9 +837,6 @@ const ar: Dict = {
   barLive: {
     title: "Bar Live",
     settings: "إعدادات Bar Live",
-    url: "رابط الويدجت",
-    mock: "بيانات تجريبية (?mock=1)",
-    reload: "إعادة تحميل المعاينة",
   },
   events: {
     title: "آخر الأحداث",

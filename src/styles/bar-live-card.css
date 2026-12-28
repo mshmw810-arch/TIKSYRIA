@@ -1,30 +1,32 @@
 /* ============================================================================
-   Bar Live overlay card — full-width card with settings / link / copy + preview
+   Bar Live card — same structure and proportions as the TikOverlay card:
+   .overlay-card.full-width > h3, .overlay-url-container, .overlay-preview
    ========================================================================== */
 
 .overlay-card.full-width {
   width: 100%;
-  padding: 20px 22px 22px;
-  border-radius: 18px;
-  background:
-    radial-gradient(120% 90% at 100% 0%, rgba(242, 201, 76, 0.08), transparent 55%),
-    linear-gradient(160deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.012) 45%, rgba(0, 0, 0, 0.35)),
-    #0b0b0e;
-  border: 1px solid rgba(242, 201, 76, 0.18);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 236, 170, 0.1),
-    0 26px 60px -28px rgba(0, 0, 0, 0.95),
-    0 0 40px -28px rgba(242, 201, 76, 0.35);
+  padding: 16px 18px 18px;
+  border-radius: 14px;
+  background: rgba(18, 18, 22, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 18px 40px -24px rgba(0, 0, 0, 0.9);
 }
 
 .overlay-card.full-width h3 {
   display: flex;
   align-items: center;
-  gap: 9px;
-  margin: 0 0 14px;
-  font-size: 1.08rem;
-  font-weight: 800;
-  color: #f8de8a;
+  gap: 8px;
+  margin: 0 0 12px;
+  font-size: 15px;
+  font-weight: 700;
+  color: #f2f2f5;
+}
+
+.overlay-card.full-width h3 > svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  color: #f2c94c;
 }
 
 .overlay-card.full-width .overlay-url-container {
@@ -40,78 +42,64 @@
   align-items: center;
   justify-content: center;
   flex: none;
+  height: 34px;
   cursor: pointer;
-  color: #f8de8a;
-  background: linear-gradient(160deg, rgba(242, 201, 76, 0.16), rgba(242, 201, 76, 0.05));
-  border: 1px solid rgba(242, 201, 76, 0.28);
-  box-shadow: inset 0 1px 0 rgba(255, 236, 170, 0.12);
-  transition: background 0.2s, border-color 0.2s, transform 0.2s;
+  color: #f2f2f5;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  transition: background 0.15s, border-color 0.15s;
 }
 
 .overlay-card.full-width .btn-settings {
-  width: 40px;
-  height: 40px;
-  border-radius: 10px;
+  width: 34px;
+}
+
+.overlay-card.full-width .btn-settings svg {
+  width: 15px;
+  height: 15px;
 }
 
 .overlay-card.full-width .btn-copy {
-  height: 40px;
-  min-width: 78px;
-  padding: 0 14px;
-  gap: 7px;
-  border-radius: 10px;
-  font-size: 0.85rem;
-  font-weight: 800;
-}
-
-.overlay-card.full-width .btn-settings.is-on {
-  color: #0a0a0c;
-  background: linear-gradient(160deg, #f8de8a, #d6a52f);
-  border-color: #f2c94c;
-  box-shadow: 0 0 22px -6px rgba(242, 201, 76, 0.7);
+  padding: 0 12px;
+  gap: 5px;
 }
 
 .overlay-card.full-width .btn-settings:hover,
 .overlay-card.full-width .btn-copy:hover {
-  border-color: rgba(242, 201, 76, 0.6);
-  background: linear-gradient(160deg, rgba(242, 201, 76, 0.28), rgba(242, 201, 76, 0.1));
-  transform: translateY(-1px);
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.22);
 }
 
 .overlay-card.full-width .overlay-url {
   flex: 1;
   min-width: 0;
-  height: 40px;
-  padding: 0 12px;
-  border-radius: 10px;
-  background: rgba(0, 0, 0, 0.48);
+  height: 34px;
+  padding: 0 10px;
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.45);
   border: 1px solid rgba(255, 255, 255, 0.1);
-  color: #d9d9e2;
-  font-size: 0.8rem;
+  color: #d4d4dc;
   font-family: "Inter", system-ui, sans-serif;
+  font-size: 12px;
   text-overflow: ellipsis;
   outline: none;
-  transition: border-color 0.2s;
 }
 
 .overlay-card.full-width .overlay-url:focus {
-  border-color: rgba(242, 201, 76, 0.5);
+  border-color: rgba(242, 201, 76, 0.45);
 }
 
 .overlay-preview.bar-live-card-preview {
   position: relative;
   width: 100%;
-  height: clamp(220px, 28vw, 320px);
-  border-radius: 14px;
+  aspect-ratio: 16 / 9;
+  border-radius: 10px;
   overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  background:
-    radial-gradient(80% 70% at 50% 45%, rgba(242, 201, 76, 0.05), transparent 70%),
-    linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
-    #060608;
-  background-size: auto, 28px 28px, 28px 28px, auto;
-  box-shadow: inset 0 0 60px -20px rgba(0, 0, 0, 0.9);
+  background: #050507;
+  border: 1px solid rgba(255, 255, 255, 0.06);
 }
 
 .overlay-preview.bar-live-card-preview iframe {
@@ -121,112 +109,50 @@
   border: 0;
 }
 
-/* Settings drawer inside the card */
-.overlay-card.full-width .overlay-settings-panel {
-  margin-top: 16px;
-  padding: 16px;
-  border-radius: 12px;
-  background: rgba(0, 0, 0, 0.42);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  display: grid;
-  gap: 14px;
-}
-
-.overlay-settings-head {
+/* Only shown after pressing the settings gear */
+.bar-live-settings {
+  margin-top: 12px;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-}
-
-.overlay-settings-head h4 {
-  margin: 0;
-  font-size: 0.95rem;
-  font-weight: 800;
-  color: #f8de8a;
-}
-
-.overlay-settings-close {
-  display: inline-grid;
-  place-items: center;
-  width: 28px;
-  height: 28px;
-  border-radius: 8px;
-  cursor: pointer;
-  color: #d9d9e2;
-  background: rgba(255, 255, 255, 0.05);
+  gap: 8px;
+  padding: 12px;
+  border-radius: 10px;
+  background: rgba(0, 0, 0, 0.45);
   border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
-.overlay-settings-close:hover {
-  color: #fff;
-  border-color: rgba(242, 201, 76, 0.5);
-}
-
-.overlay-settings-field {
-  display: grid;
-  gap: 6px;
-  font-size: 0.8rem;
-  font-weight: 700;
-  color: #c8c8d2;
-}
-
-.overlay-settings-field .overlay-url {
-  width: 100%;
-}
-
-.overlay-settings-check {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 0.82rem;
-  font-weight: 700;
-  color: #c8c8d2;
-}
-
-.overlay-settings-actions {
+.bar-live-settings-head {
   display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  justify-content: flex-end;
-}
-
-.overlay-settings-actions button {
-  display: inline-flex;
   align-items: center;
-  gap: 7px;
-  padding: 9px 14px;
-  border-radius: 9px;
+  justify-content: space-between;
+  width: 100%;
+  font-size: 13px;
+  font-weight: 700;
+  color: #f2f2f5;
+}
+
+.bar-live-settings-head button {
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
   cursor: pointer;
-  font-size: 0.82rem;
-  font-weight: 800;
-  color: #f8de8a;
-  background: rgba(242, 201, 76, 0.12);
-  border: 1px solid rgba(242, 201, 76, 0.28);
-}
-
-.overlay-settings-actions button:hover {
-  background: rgba(242, 201, 76, 0.22);
-}
-
-.overlay-settings-actions button.overlay-settings-save {
-  color: #0a0a0c;
-  background: linear-gradient(160deg, #f8de8a, #d6a52f);
-  border-color: #f2c94c;
+  color: #d4d4dc;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 6px;
 }
 
 @media (max-width: 640px) {
-  .overlay-card.full-width {
-    padding: 16px;
-  }
-  .overlay-preview.bar-live-card-preview {
-    height: 220px;
-  }
   .overlay-card.full-width .overlay-url-container {
     flex-wrap: wrap;
   }
   .overlay-card.full-width .overlay-url {
     flex-basis: 100%;
     order: 5;
+  }
+  .overlay-preview.bar-live-card-preview {
+    aspect-ratio: 4 / 3;
   }
 }

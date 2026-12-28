@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { AlignJustify, Check, Copy, Settings2, X } from "lucide-react";
+import { AlignJustify, Check, Settings2, X } from "lucide-react";
 import { useApp } from "@/context/AppContext";
 import { copyText, isValidUrl } from "@/utils/format";
 
