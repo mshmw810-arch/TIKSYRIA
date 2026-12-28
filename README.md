@@ -27,7 +27,7 @@
 | **Recent events (آخر الأحداث)** | Real-time feed with per-type filters, search, pause/resume, and clear |
 | **Statistics (الإحصائيات)** | Recharts charts: viewer growth, follower growth, likes, gifts, engagement breakdown, and performance. Date-range filters |
 | **Rankings (التصنيف)** | Top gifters, supporters, likers, sharers, and commenters, with a podium |
-| **Goals (الأهداف)** | Likes, followers, gifts, and shares goals with animated progress, a percentage ring, and an action that fires when a goal is reached |
+| **Goals (الأهداف)** | Followers, gifts, and shares goals with animated progress and an action when a goal is reached |
 | **Challenges (التحديات)** | Daily and weekly challenges of several types. Progress updates automatically from live events. Includes rewards and achievements |
 | **Social (السوشيال ميديا)** | Instagram, YouTube, TikTok, Facebook, Telegram, and Discord profile cards with URL validation |
 | **Comments (التعليقات)** | Live chat feed with search, highlighting (manual or by keyword), and hide/unhide moderation |
