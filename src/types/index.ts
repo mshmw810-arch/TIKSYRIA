@@ -138,6 +138,10 @@ export interface PersistedSettings {
   goals: GoalConfig[];
   /** Chosen RED PHANTOM design for the likes goal (also used by the OBS overlay). */
   likeGoalDesign: LikeGoalDesign;
+  /** Preview source for the likes-goal card: external TikOverlay iframe or this app's widget. */
+  likeGoalSource?: "external" | "local";
+  /** URL of the external likes-goal widget shown in the iframe (includes the account uid). */
+  likeGoalExternalUrl?: string;
   challenges: Challenge[];
   social: SocialLink[];
   links: LinkItem[];

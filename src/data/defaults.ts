@@ -34,6 +34,8 @@ export const defaultSettings: PersistedSettings = {
     { id: "shares", target: 30, action: "Shout-out to sharers", enabled: true },
   ],
   likeGoalDesign: "heart",
+  likeGoalSource: "external",
+  likeGoalExternalUrl: "https://tikoverlay.live/widgets/goals/like-goal/index.html?uid=98e48f69-2ffa-4e32-956d-22d959fccfa1",
   challenges: [
     { id: "c1", period: "daily", kind: "likes", title: "5K likes today", target: 5000, progress: 0, reward: "🏅 Bronze badge" },
     { id: "c2", period: "daily", kind: "gift", title: "Receive 20 gifts", target: 20, progress: 0, reward: "🎤 Song request" },

@@ -1,0 +1,310 @@
+/* ============================================================================
+   Likes-goal overlay card — matches the overlay-card / overlay-preview layout:
+   heading · (settings, play, readonly url, copy) · large preview with theme nav
+   ========================================================================== */
+
+.overlay-card.medium-width {
+  width: min(100%, 740px);
+  margin-inline: auto;
+  padding: 20px 22px 22px;
+  border-radius: 18px;
+  background:
+    radial-gradient(120% 90% at 100% 0%, rgba(242, 201, 76, 0.08), transparent 55%),
+    linear-gradient(160deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.012) 45%, rgba(0, 0, 0, 0.35)),
+    #0b0b0e;
+  border: 1px solid rgba(242, 201, 76, 0.18);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 236, 170, 0.1),
+    0 26px 60px -28px rgba(0, 0, 0, 0.95),
+    0 0 40px -28px rgba(242, 201, 76, 0.35);
+}
+
+.overlay-card h3 {
+  margin: 0 0 14px;
+  font-size: 1.08rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: #f8de8a;
+}
+
+.overlay-url-container {
+  min-width: 0;
+}
+
+.overlay-card .btn-settings,
+.overlay-card .btn-test-overlay,
+.overlay-card .btn-copy,
+.overlay-card .like-goal-theme-fab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  cursor: pointer;
+  color: #f8de8a;
+  background: linear-gradient(160deg, rgba(242, 201, 76, 0.16), rgba(242, 201, 76, 0.05));
+  border: 1px solid rgba(242, 201, 76, 0.28);
+  box-shadow: inset 0 1px 0 rgba(255, 236, 170, 0.12);
+  transition: background 0.2s, border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+}
+
+.overlay-card .btn-settings,
+.overlay-card .btn-test-overlay {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  font-size: 15px;
+}
+
+.overlay-card .btn-test-overlay.is-on,
+.overlay-card .btn-settings.is-on {
+  color: #0a0a0c;
+  background: linear-gradient(160deg, #f8de8a, #d6a52f);
+  border-color: #f2c94c;
+  box-shadow: 0 0 22px -6px rgba(242, 201, 76, 0.7);
+}
+
+.overlay-card .btn-copy {
+  height: 40px;
+  min-width: 72px;
+  padding: 0 14px;
+  gap: 7px;
+  border-radius: 10px;
+  font-size: 0.85rem;
+  font-weight: 800;
+}
+
+.overlay-card .btn-settings:hover,
+.overlay-card .btn-test-overlay:hover,
+.overlay-card .btn-copy:hover,
+.overlay-card .like-goal-theme-fab:hover {
+  border-color: rgba(242, 201, 76, 0.6);
+  background: linear-gradient(160deg, rgba(242, 201, 76, 0.28), rgba(242, 201, 76, 0.1));
+  transform: translateY(-1px);
+}
+
+.overlay-card .btn-copy:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.overlay-card .overlay-url {
+  flex: 1;
+  min-width: 0;
+  height: 40px;
+  padding: 0 12px;
+  border-radius: 10px;
+  background: rgba(0, 0, 0, 0.48);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #d9d9e2;
+  font-size: 0.8rem;
+  font-family: "Inter", system-ui, sans-serif;
+  text-overflow: ellipsis;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.overlay-card .overlay-url:focus {
+  border-color: rgba(242, 201, 76, 0.5);
+}
+
+.overlay-card .overlay-url::placeholder {
+  color: rgba(217, 217, 226, 0.45);
+}
+
+.overlay-preview.large {
+  position: relative;
+  width: 100%;
+  height: 400px;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background:
+    radial-gradient(80% 70% at 50% 45%, rgba(242, 201, 76, 0.05), transparent 70%),
+    linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    #060608;
+  background-size: auto, 28px 28px, 28px 28px, auto;
+  box-shadow: inset 0 0 60px -20px rgba(0, 0, 0, 0.9);
+}
+
+.overlay-preview.large iframe,
+.overlay-preview.large .like-goal-local-stage {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.overlay-preview.large .like-goal-local-stage {
+  position: absolute;
+  inset: 0;
+}
+
+.overlay-card .like-goal-theme-fab {
+  position: absolute;
+  top: 50%;
+  z-index: 4;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  transform: translateY(-50%);
+  background: linear-gradient(160deg, rgba(22, 20, 16, 0.92), rgba(8, 8, 10, 0.94));
+  border-color: rgba(242, 201, 76, 0.35);
+  box-shadow: 0 6px 20px -6px rgba(0, 0, 0, 0.9), 0 0 16px -8px rgba(242, 201, 76, 0.6);
+}
+
+.overlay-card .like-goal-theme-fab:hover {
+  transform: translateY(-50%) scale(1.06);
+}
+
+.overlay-card .like-goal-theme-fab--prev {
+  inset-inline-start: 12px;
+}
+
+.overlay-card .like-goal-theme-fab--next {
+  inset-inline-end: 12px;
+}
+
+/* Settings drawer inside the card — hidden until the gear button is pressed */
+.overlay-card .overlay-settings-panel {
+  margin-top: 16px;
+  padding: 16px;
+  border-radius: 12px;
+  background: rgba(0, 0, 0, 0.42);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  display: grid;
+  gap: 14px;
+}
+
+.overlay-settings-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.overlay-settings-head h4 {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: #f8de8a;
+}
+
+.overlay-settings-close {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  cursor: pointer;
+  color: #d9d9e2;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.overlay-settings-close:hover {
+  color: #fff;
+  border-color: rgba(242, 201, 76, 0.5);
+}
+
+.overlay-settings-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+  align-items: end;
+}
+
+.overlay-settings-field {
+  display: grid;
+  gap: 6px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #c8c8d2;
+}
+
+.overlay-settings-field .overlay-url {
+  width: 100%;
+}
+
+.overlay-settings-source {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.overlay-settings-source label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 12px;
+  border-radius: 9px;
+  cursor: pointer;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #c8c8d2;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.overlay-settings-source label:has(input:checked) {
+  color: #f8de8a;
+  background: rgba(242, 201, 76, 0.14);
+  border-color: rgba(242, 201, 76, 0.45);
+}
+
+.overlay-settings-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #c8c8d2;
+}
+
+.overlay-settings-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: flex-end;
+}
+
+.overlay-settings-actions button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 14px;
+  border-radius: 9px;
+  cursor: pointer;
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: #f8de8a;
+  background: rgba(242, 201, 76, 0.12);
+  border: 1px solid rgba(242, 201, 76, 0.28);
+}
+
+.overlay-settings-actions button:hover {
+  background: rgba(242, 201, 76, 0.22);
+}
+
+.overlay-settings-actions button.overlay-settings-save {
+  color: #0a0a0c;
+  background: linear-gradient(160deg, #f8de8a, #d6a52f);
+  border-color: #f2c94c;
+}
+
+@media (max-width: 640px) {
+  .overlay-card.medium-width {
+    padding: 16px;
+  }
+  .overlay-preview.large {
+    height: 300px;
+  }
+  .overlay-url-container {
+    flex-wrap: wrap;
+  }
+  .overlay-card .overlay-url {
+    flex-basis: 100%;
+    order: 5;
+  }
+}

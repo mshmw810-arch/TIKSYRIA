@@ -4,7 +4,6 @@ import {
   ChevronLeft,
   ChevronRight,
   Copy,
-  Maximize2,
   Pause,
   Play,
   RotateCcw,
@@ -20,6 +19,12 @@ import type { GoalConfig, LikeGoalDesign } from "@/types";
 
 /** RED PHANTOM designs + Kurd.Live themes, navigated with the prev / next arrows. */
 const DESIGNS: LikeGoalDesign[] = ["heart", "pulse", "ember", "kheart", "star", "sun"];
+
+/** Carousel order: the external TikOverlay iframe first, then this app's designs. */
+const THEMES: Array<"external" | LikeGoalDesign> = ["external", ...DESIGNS];
+
+const DEFAULT_EXTERNAL_URL =
+  "https://tikoverlay.live/widgets/goals/like-goal/index.html?uid=98e48f69-2ffa-4e32-956d-22d959fccfa1";
 
 const FALLBACK: GoalConfig = { id: "likes", target: 1, action: "", enabled: true };
 
@@ -53,9 +58,9 @@ function Fit({ children }: { children: ReactNode }) {
 }
 
 /**
- * هدف الإعجابات — RED PHANTOM section.
- * Live preview of the real overlay (the same component OBS renders), overlay
- * link + copy, play/stop preview, settings, design navigation and zoom.
+ * هدف الإعجابات — overlay card with settings / test / overlay link / copy and a
+ * large theme-navigated preview. By default the preview embeds the TikOverlay
+ * like-goal iframe; the settings drawer switches to this app's own widget.
  */
 export default function LikeGoalSection() {
   const { t, lang, settings, updateSettings, stats, status, notify, fireAlert, username } = useApp();
@@ -77,8 +82,54 @@ export default function LikeGoalSection() {
   const [playing, setPlaying] = useState(false);
   const [demo, setDemo] = useState<number | undefined>(undefined);
   const [settingsOpen, setSettingsOpen] = useState(false);
-  const [zoom, setZoom] = useState(false);
   const [copied, setCopied] = useState(false);
+
+  const externalUrl = settings.likeGoalExternalUrl?.trim() || DEFAULT_EXTERNAL_URL;
+  const localOverlayUrl = buildOverlayUrl(settings, "goals", username || settings.lastUsername);
+  const savedDesign: LikeGoalDesign = settings.likeGoalDesign ?? "heart";
+
+  const savedThemeIdx = settings.likeGoalSource === "local"
+    ? 1 + Math.max(0, DESIGNS.indexOf(savedDesign))
+    : 0;
+  const [themeIdx, setThemeIdx] = useState(savedThemeIdx);
+  useEffect(() => {
+    setThemeIdx(savedThemeIdx);
+  }, [savedThemeIdx]);
+
+  const theme = THEMES[themeIdx] ?? "external";
+  const design: LikeGoalDesign = theme === "external" ? savedDesign : theme;
+  const urlValue = theme === "external" ? externalUrl : (localOverlayUrl ?? t.goals.like.notConfigured);
+
+  // The readonly field starts at "loading..." and is filled on mount (same as the overlay card).
+  const [urlText, setUrlText] = useState("loading...");
+  useEffect(() => {
+    setUrlText(urlValue);
+  }, [urlValue]);
+
+  const [urlDraft, setUrlDraft] = useState(externalUrl);
+  useEffect(() => {
+    setUrlDraft(externalUrl);
+  }, [externalUrl]);
+
+  useEffect(() => {
+    if (!settingsOpen) return;
+    setUrlDraft(externalUrl);
+  }, [settingsOpen, externalUrl]);
+
+  const selectTheme = (index: number) => {
+    const nextIdx = (index + THEMES.length) % THEMES.length;
+    const next = THEMES[nextIdx];
+    setThemeIdx(nextIdx);
+    updateSettings((s) =>
+      next === "external"
+        ? { ...s, likeGoalSource: "external" }
+        : { ...s, likeGoalSource: "local", likeGoalDesign: next },
+    );
+  };
+
+  const selectSource = (source: "external" | "local") => {
+    selectTheme(source === "external" ? 0 : 1 + Math.max(0, DESIGNS.indexOf(savedDesign)));
+  };
 
   // "Play preview": animates the goal filling from 0 to the REAL current value.
   useEffect(() => {
@@ -108,6 +159,13 @@ export default function LikeGoalSection() {
     return () => cancelAnimationFrame(raf);
   }, [playing]);
 
+  const togglePlaying = () => {
+    const next = !playing;
+    setPlaying(next);
+    // The demo fill is rendered by this app's widget, so switch away from the iframe.
+    if (next && theme === "external") selectSource("local");
+  };
+
   // Goal reached → the same notification + alert as before.
   const reached = useRef(false);
   useEffect(() => {
@@ -119,29 +177,12 @@ export default function LikeGoalSection() {
     }
   }, [pct, likes.enabled, likes.action, likes.target, notify, fireAlert, t]);
 
-  // Esc closes the zoomed preview.
-  useEffect(() => {
-    if (!zoom) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setZoom(false);
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [zoom]);
-
-  const design: LikeGoalDesign = settings.likeGoalDesign ?? "heart";
-  const designIdx = Math.max(0, DESIGNS.indexOf(design));
-
-  const setDesign = (index: number) => {
-    const next = DESIGNS[(index + DESIGNS.length) % DESIGNS.length];
-    updateSettings((s) => ({ ...s, likeGoalDesign: next }));
-  };
-
-  const overlayUrl = buildOverlayUrl(settings, "goals", username || settings.lastUsername);
-
   const copy = async () => {
-    if (!overlayUrl) return;
-    const ok = await copyText(overlayUrl);
+    if (theme !== "external" && !localOverlayUrl) {
+      notify(t.goals.like.notConfigured, "error");
+      return;
+    }
+    const ok = await copyText(urlValue);
     notify(ok ? t.common.copied : t.common.copyFailed, ok ? "success" : "error");
     if (ok) {
       setCopied(true);
@@ -154,7 +195,12 @@ export default function LikeGoalSection() {
       notify(t.goals.targetInvalid, "error");
       return;
     }
-    updateSettings((s) => ({ ...s, goals: s.goals.map((g) => (g.id === "likes" ? { ...draft, id: "likes" } : g)) }));
+    const cleanUrl = urlDraft.trim();
+    updateSettings((s) => ({
+      ...s,
+      goals: s.goals.map((g) => (g.id === "likes" ? { ...draft, id: "likes" } : g)),
+      likeGoalExternalUrl: cleanUrl || DEFAULT_EXTERNAL_URL,
+    }));
     notify(t.common.saved, "success");
   };
 
@@ -178,170 +224,174 @@ export default function LikeGoalSection() {
 
   const PrevIcon = rtl ? ChevronRight : ChevronLeft;
   const NextIcon = rtl ? ChevronLeft : ChevronRight;
+  const source: "external" | "local" = theme === "external" ? "external" : "local";
 
   return (
-    <section className="rp-section" aria-label={t.goals.likes}>
-      <div className="rp-section-head">
-        <div>
-          <p className="rp-kicker">
-            <span className="rp-kicker-dot" aria-hidden="true" />
-            RED PHANTOM
-          </p>
-          <h2 className="rp-title">{t.goals.likes}</h2>
-          <p className="rp-sub">{t.goals.like.subtitle}</p>
-        </div>
-        <span className="rp-badge">
-          {t.goals.like.designs[design]}
-          <span className="rp-design-count" dir="ltr">
-            {designIdx + 1} / {DESIGNS.length}
-          </span>
-        </span>
-      </div>
+    <section className="overlay-card medium-width" data-snow-done-data-snow="1" data-snow="3" aria-label={t.goals.likes}>
+      <h3 data-i18n="goals.likeGoal">{t.goals.likes}</h3>
 
-      {/* overlay link + controls — same structure as the overlay card:
-          settings · play · url · copy inside one flex row */}
-      <div className="rp-toolbar">
-        <div className="rp-url-row">
+      <div style={{ display: "flex", gap: 10, alignItems: "center", marginBottom: 15 }}>
+        <div className="overlay-url-container" style={{ flex: 1, display: "flex", gap: 8, alignItems: "center" }}>
           <button
             type="button"
-            className="rp-ctl rp-ctl--gear"
+            className={`btn-settings${settingsOpen ? " is-on" : ""}`}
+            id="likeGoalSettingsBtn"
             onClick={() => setSettingsOpen((v) => !v)}
-            aria-label={t.goals.like.settings}
+            data-i18n-title="goals.goalSettings"
             title={t.goals.like.settings}
+            aria-label={t.goals.like.settings}
             aria-expanded={settingsOpen}
           >
-            <Settings2 size={19} />
+            <Settings2 size={17} />
           </button>
           <button
             type="button"
-            className={`rp-ctl rp-ctl--play${playing ? " is-on" : ""}`}
-            onClick={() => setPlaying((p) => !p)}
-            aria-label={playing ? t.goals.like.stop : t.goals.like.play}
+            className={`btn-test-overlay${playing ? " is-on" : ""}`}
+            id="likeGoalDemoFillBtn"
+            onClick={togglePlaying}
+            data-i18n-title="goals.likeGoalDemoFill"
             title={playing ? t.goals.like.stop : t.goals.like.play}
+            aria-label={playing ? t.goals.like.stop : t.goals.like.play}
             aria-pressed={playing}
           >
-            {playing ? <Pause size={20} /> : <Play size={20} />}
+            {playing ? <Pause size={17} /> : <Play size={17} />}
           </button>
           <input
-            className="rp-input rp-url"
-            dir="ltr"
+            type="text"
             readOnly
-            value={overlayUrl ?? ""}
+            className="overlay-url"
+            id="likeGoalOverlayUrl"
+            dir="ltr"
+            value={urlText}
             placeholder={t.goals.like.notConfigured}
             aria-label={t.goals.like.overlayLink}
-            title={t.goals.like.overlayLink}
+            title={urlValue}
             onFocus={(e) => e.currentTarget.select()}
           />
           <button
             type="button"
-            className="rp-ctl rp-ctl--glass"
+            className="btn-copy"
+            id="likeGoalCopyBtn"
             onClick={() => void copy()}
-            disabled={!overlayUrl}
-            aria-label={t.common.copy}
-            title={t.common.copy}
+            disabled={theme !== "external" && !localOverlayUrl}
+            data-i18n="common.copy"
           >
-            {copied ? <Check size={16} /> : <Copy size={16} />}
+            {copied ? <Check size={15} /> : <Copy size={15} />}
             <span>{t.common.copy}</span>
           </button>
         </div>
       </div>
 
-      {/* real preview of the overlay */}
-      <div className="rp-screen">
-        <button type="button" className="rp-nav rp-nav--prev" onClick={() => setDesign(designIdx - 1)} aria-label={t.goals.like.prev}>
-          <PrevIcon size={20} />
+      <div className="overlay-preview large like-goal-preview-with-theme-nav loaded">
+        <button
+          type="button"
+          className="like-goal-theme-fab like-goal-theme-fab--prev"
+          onClick={() => selectTheme(themeIdx - 1)}
+          data-i18n-title="goals.likeGoalThemePrev"
+          title={t.goals.like.prev}
+          aria-label={t.goals.like.prev}
+        >
+          <PrevIcon size={18} />
         </button>
 
-        <div className="rp-viewport">
-          <Fit key={design}>{widget}</Fit>
-        </div>
+        {theme === "external" ? (
+          <iframe
+            id="likeGoalPreview"
+            title={t.goals.likes}
+            src={externalUrl}
+            frameBorder={0}
+            allow="autoplay; fullscreen"
+            allowFullScreen
+          />
+        ) : (
+          <div id="likeGoalPreview" className="like-goal-local-stage">
+            <Fit key={theme}>{widget}</Fit>
+          </div>
+        )}
 
-        <button type="button" className="rp-nav rp-nav--next" onClick={() => setDesign(designIdx + 1)} aria-label={t.goals.like.next}>
-          <NextIcon size={20} />
-        </button>
-
-        <button type="button" className="rp-zoom" onClick={() => setZoom(true)} aria-label={t.goals.like.zoom} title={t.goals.like.zoom}>
-          <Maximize2 size={16} />
+        <button
+          type="button"
+          className="like-goal-theme-fab like-goal-theme-fab--next"
+          onClick={() => selectTheme(themeIdx + 1)}
+          data-i18n-title="goals.likeGoalThemeNext"
+          title={t.goals.like.next}
+          aria-label={t.goals.like.next}
+        >
+          <NextIcon size={18} />
         </button>
       </div>
 
-      <div className="rp-screen-foot">
-        <div>
-          <span className="rp-design-name">{t.goals.like.designs[design]}</span>
-          <span className="rp-design-count" dir="ltr">
-            {designIdx + 1} / {DESIGNS.length}
-          </span>
-        </div>
-        <div className="rp-dots" role="tablist" aria-label={t.goals.like.designsLabel}>
-          {DESIGNS.map((d, i) => (
-            <button
-              key={d}
-              type="button"
-              role="tab"
-              aria-selected={i === designIdx}
-              aria-current={i === designIdx}
-              aria-label={t.goals.like.designs[d]}
-              onClick={() => setDesign(i)}
-            />
-          ))}
-        </div>
-      </div>
-
-      {/* goal settings */}
       {settingsOpen && (
-        <div className="rp-panel">
-          <div className="rp-panel-head">
-            <h3>{t.goals.like.settings}</h3>
-            <button type="button" className="rp-x" onClick={() => setSettingsOpen(false)} aria-label={t.common.close}>
-              <X size={16} />
+        <div className="overlay-settings-panel">
+          <div className="overlay-settings-head">
+            <h4>{t.goals.like.settings}</h4>
+            <button type="button" className="overlay-settings-close" onClick={() => setSettingsOpen(false)} aria-label={t.common.close}>
+              <X size={15} />
             </button>
           </div>
-          <div className="rp-grid">
-            <label className="rp-check">
+
+          <div className="overlay-settings-field">
+            <span>{t.goals.like.source}</span>
+            <div className="overlay-settings-source">
+              <label>
+                <input type="radio" name="likeGoalSource" checked={source === "external"} onChange={() => selectSource("external")} />
+                {t.goals.like.sourceExternal}
+              </label>
+              <label>
+                <input type="radio" name="likeGoalSource" checked={source === "local"} onChange={() => selectSource("local")} />
+                {t.goals.like.sourceLocal} ({t.goals.like.designs[design]})
+              </label>
+            </div>
+          </div>
+
+          {source === "external" && (
+            <label className="overlay-settings-field">
+              <span>{t.goals.like.widgetUrl}</span>
+              <input
+                className="overlay-url"
+                dir="ltr"
+                value={urlDraft}
+                onChange={(e) => setUrlDraft(e.target.value)}
+                placeholder={DEFAULT_EXTERNAL_URL}
+              />
+            </label>
+          )}
+
+          <div className="overlay-settings-row">
+            <label className="overlay-settings-check">
               <input type="checkbox" checked={draft.enabled} onChange={(e) => setDraft((d) => ({ ...d, enabled: e.target.checked }))} />
               {t.goals.like.enabled}
             </label>
-            <label className="rp-field">
+            <label className="overlay-settings-field">
               <span>{t.goals.target}</span>
               <input
-                className="rp-input"
+                className="overlay-url"
                 type="number"
                 min={1}
                 value={draft.target}
                 onChange={(e) => setDraft((d) => ({ ...d, target: Number(e.target.value) }))}
               />
             </label>
-            <label className="rp-field">
+            <label className="overlay-settings-field">
               <span>{t.goals.action}</span>
               <input
-                className="rp-input"
+                className="overlay-url"
                 value={draft.action}
                 maxLength={60}
                 onChange={(e) => setDraft((d) => ({ ...d, action: e.target.value }))}
               />
             </label>
           </div>
-          <div className="rp-btns">
-            <button type="button" className="rp-btn" onClick={resetProgress}>
+
+          <div className="overlay-settings-actions">
+            <button type="button" onClick={resetProgress}>
               <RotateCcw size={15} />
               {t.goals.resetProgress}
             </button>
-            <button type="button" className="rp-btn rp-btn--red" onClick={save}>
+            <button type="button" className="overlay-settings-save" onClick={save}>
               <Save size={15} />
               {t.common.save}
             </button>
-          </div>
-        </div>
-      )}
-
-      {/* zoomed preview */}
-      {zoom && (
-        <div className="rp-modal" role="dialog" aria-modal="true" aria-label={t.goals.like.zoom} onClick={() => setZoom(false)}>
-          <div className="rp-modal-inner" onClick={(e) => e.stopPropagation()}>
-            <button type="button" className="rp-modal-close" onClick={() => setZoom(false)} aria-label={t.common.close}>
-              <X size={18} />
-            </button>
-            <Fit key={`zoom-${design}`}>{widget}</Fit>
           </div>
         </div>
       )}

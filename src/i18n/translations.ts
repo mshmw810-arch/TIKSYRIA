@@ -423,6 +423,10 @@ const en = {
       designsLabel: "Designs",
       designs: { heart: "Glass Heart", pulse: "Pulse", ember: "Ember", kheart: "Glow Heart", star: "Star", sun: "Sun" },
       notConfigured: "Add the overlay hosting URL first",
+      source: "Preview source",
+      sourceExternal: "TikOverlay widget (iframe)",
+      sourceLocal: "TIKSYRIA widget",
+      widgetUrl: "Widget URL",
     },
   },
   challenges: {
@@ -919,6 +923,10 @@ const ar: Dict = {
       designsLabel: "التصاميم",
       designs: { heart: "القلب الزجاجي", pulse: "النبض", ember: "الجمر", kheart: "القلب المتوهج", star: "النجمة", sun: "الشمس" },
       notConfigured: "أضف رابط استضافة التراكبات أولاً",
+      source: "مصدر المعاينة",
+      sourceExternal: "ويدجت TikOverlay (iframe)",
+      sourceLocal: "ويدجت TIKSYRIA",
+      widgetUrl: "رابط الويدجت",
     },
   },
   challenges: {
