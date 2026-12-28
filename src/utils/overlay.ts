@@ -1,6 +1,6 @@
 import type { PersistedSettings } from "@/types";
 
-export type OverlayWidget = "alerts" | "goals" | "chat" | "events" | "countries";
+export type OverlayWidget = "alerts" | "goals" | "chat" | "events";
 
 /**
  * Builds a browser-source URL for an overlay widget. Widgets are served by

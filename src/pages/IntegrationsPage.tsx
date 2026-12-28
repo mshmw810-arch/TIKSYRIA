@@ -52,7 +52,7 @@ export default function IntegrationsPage() {
     { id: "tools", icon: <Cable size={18} />, title: t.integrations.tools, desc: t.integrations.toolsDesc, steps: t.integrations.toolsSteps, widgets: [] as OverlayWidget[], extra: settings.integrations.backendUrl || null },
     { id: "external", icon: <Layers size={18} />, title: t.integrations.external, desc: t.integrations.externalDesc, steps: t.integrations.externalSteps, widgets: ["alerts", "events"] as OverlayWidget[] },
   ];
-  const widgetLabel: Record<OverlayWidget, string> = { alerts: t.integrations.alertsWidget, goals: t.integrations.goalsWidget, chat: t.integrations.chatWidget, events: t.integrations.eventsWidget, countries: t.rankings.countryBoard };
+  const widgetLabel: Record<OverlayWidget, string> = { alerts: t.integrations.alertsWidget, goals: t.integrations.goalsWidget, chat: t.integrations.chatWidget, events: t.integrations.eventsWidget };
 
   return (
     <>

@@ -6,7 +6,6 @@ import { Panel } from "@/components/ui/Panel";
 import { Chips, EmptyState } from "@/components/ui/Form";
 import { Avatar } from "@/components/ui/Avatar";
 import { SourceBadge } from "@/components/ui/SourceBadge";
-import { CountryLeaderboardCard } from "@/components/CountryLeaderboardCard";
 import { fmtFull } from "@/utils/format";
 import { cn } from "@/utils/cn";
 
@@ -41,7 +40,6 @@ export default function RankingsPage() {
   return (
     <>
       <PageHeader title={t.rankings.title} subtitle={t.rankings.subtitle} icon={<Trophy size={24} />} actions={SECTION_CONTENT_ENABLED ? (status === "connected" ? <SourceBadge source={source} /> : undefined) : undefined} />
-      <CountryLeaderboardCard />
       {SECTION_CONTENT_ENABLED && (<>
       <div className="mb-6">
         <Chips<Board> value={board} onChange={setBoard} options={(Object.keys(cfg) as Board[]).map((b) => ({ id: b, label: t.rankings[b], icon: cfg[b].icon }))} />

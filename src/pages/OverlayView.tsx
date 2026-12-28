@@ -4,8 +4,6 @@ import { AlertCard } from "@/components/AlertStage";
 import { EventRow } from "@/components/EventRow";
 import { ProgressBar } from "@/components/ui/Form";
 import { Avatar } from "@/components/ui/Avatar";
-import { CountryLeaderboard } from "@/components/CountryLeaderboard";
-import { defaultCountryBoard } from "@/data/countryBoard";
 import { playSound } from "@/services/sound";
 import { fmtFull } from "@/utils/format";
 import type { OverlayWidget } from "@/utils/overlay";
@@ -88,18 +86,6 @@ function EventsWidget() {
   return <div className="space-y-2 p-4">{events.slice(0, 8).map((e) => <EventRow key={e.id} e={e} compact />)}</div>;
 }
 
-function CountriesWidget() {
-  const { settings, t, lang } = useApp();
-  return (
-    <CountryLeaderboard
-      entries={settings.countryBoard?.length ? settings.countryBoard : defaultCountryBoard}
-      reversed={!!settings.countryBoardReversed}
-      lang={lang}
-      title={t.rankings.countryBoard}
-    />
-  );
-}
-
 /** Transparent widget rendered for OBS / LIVE Studio browser sources. */
 export default function OverlayView({ widget }: { widget: OverlayWidget }) {
   const { connect, startDemo, updateSettings, status, source } = useApp();
@@ -128,7 +114,6 @@ export default function OverlayView({ widget }: { widget: OverlayWidget }) {
       {widget === "goals" && <GoalsWidget />}
       {widget === "chat" && <ChatWidget />}
       {widget === "events" && <EventsWidget />}
-      {widget === "countries" && <CountriesWidget />}
     </div>
   );
 }
