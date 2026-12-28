@@ -76,17 +76,11 @@ export interface AlertConfig {
 export type AlertKind = "follow" | "gift" | "like" | "share" | "special";
 
 export interface GoalConfig {
-  id: "likes" | "followers" | "gifts" | "shares";
+  id: "followers" | "gifts" | "shares";
   target: number;
   action: string;
   enabled: boolean;
 }
-
-/**
- * Designs of the likes-goal widget:
- * RED PHANTOM (heart / pulse / ember) + the Kurd.Live themes (kheart / star / sun).
- */
-export type LikeGoalDesign = "heart" | "pulse" | "ember" | "kheart" | "star" | "sun";
 
 export interface Challenge {
   id: string;
@@ -136,12 +130,6 @@ export interface PersistedSettings {
   lastUsername: string;
   alerts: Record<AlertKind, AlertConfig>;
   goals: GoalConfig[];
-  /** Chosen RED PHANTOM design for the likes goal (also used by the OBS overlay). */
-  likeGoalDesign: LikeGoalDesign;
-  /** Preview source for the likes-goal card: external TikOverlay iframe or this app's widget. */
-  likeGoalSource?: "external" | "local";
-  /** URL of the external likes-goal widget shown in the iframe (includes the account uid). */
-  likeGoalExternalUrl?: string;
   challenges: Challenge[];
   social: SocialLink[];
   links: LinkItem[];
